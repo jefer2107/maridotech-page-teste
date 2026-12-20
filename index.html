@@ -24,7 +24,7 @@ footer{text-align:center;color:#59697f;padding:24px}
 <footer>Maridotec · Ambiente de teste do primeiro fluxo</footer>
 <script>
 /* Configure antes do deploy. Sem URL segura, o botão fica indisponível. */
-const url=window.MARIDOTEC_PLATFORM_URL || 'http://localhost:5173';
+const url=window.MARIDOTEC_PLATFORM_URL || 'http://localhost:5080';
 const link=document.querySelector('#contact');
 if(/^https:\/\//.test(url)||/^http:\/\/localhost(:\d+)?$/.test(url)){link.href=url;link.addEventListener('click',e=>{if(link.getAttribute('href')==='#')e.preventDefault()})}
 else {link.removeAttribute('href');link.textContent='Atendimento indisponível';link.setAttribute('aria-disabled','true')}
