@@ -1,15 +1,14 @@
 # Maridotec — página de simulação
 
-Página estática de teste. Abra `index.html` e clique em **Iniciar atendimento**.
+## Teste local
+
+1. Inicie a API em `http://localhost:5080` e o frontend em `http://localhost:5173`.
+2. Abra `index.html` e clique em **Iniciar atendimento**.
+3. A API recebe `GET /api/client/auth/start` e abre o WhatsApp com a mensagem preenchida.
+4. Envie a mensagem sem alterar o código. Com o webhook do WhatsGW configurado, abra o link recebido no mesmo navegador que iniciou o atendimento.
 
 ## Configuração
 
-A página usa `window.MARIDOTEC_PLATFORM_URL` quando definida; em execução local assume `http://localhost:5080`. Para hospedar publicamente, defina o endereço HTTPS da plataforma antes do script principal, por exemplo:
+O botão usa a API local por padrão. Para publicar, defina `window.MARIDOTEC_PLATFORM_URL` antes do script principal com a origem HTTPS que atende a rota `/api/client/auth/start`. A página acrescenta o caminho automaticamente.
 
-```html
-<script>window.MARIDOTEC_PLATFORM_URL = 'https://SEU_DOMINIO_DA_PLATAFORMA';</script>
-```
-
-O link público da página **não autentica** nenhum usuário. O acesso é individualizado pelo desafio OTP de WhatsApp processado pela API da plataforma. Não armazene chaves de WhatsGW neste repositório.
-
-**Atenção:** a porta 5080 corresponde à API ASP.NET Core na configuração atual; o frontend React/Vite é servido em `http://localhost:5173`. Assim, o redirecionamento para a raiz da API pode não exibir a interface do cliente até que a aplicação web seja servida pela mesma porta.\n\nA plataforma e o site devem ser publicados/configurados separadamente.
+Mantenha as credenciais do WhatsGW apenas no servidor.

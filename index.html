@@ -19,14 +19,20 @@ footer{text-align:center;color:#59697f;padding:24px}
 <header><strong>Maridotec</strong></header>
 <main><section><small>Página de simulação</small><h1>Sua casa em boas mãos.</h1>
 <p>Escolha um ou mais serviços, descreva sua necessidade e acompanhe seu atendimento com segurança.</p>
-<a class="cta" id="contact" href="#" rel="noopener">Iniciar atendimento →</a></section>
+<a class="cta" id="contact" aria-disabled="true" rel="noopener">Atendimento indisponível</a></section>
 <div class="art" aria-hidden="true">🏠🧰</div></main>
 <footer>Maridotec · Ambiente de teste do primeiro fluxo</footer>
 <script>
-/* Configure antes do deploy. Sem URL segura, o botão fica indisponível. */
-const url=window.MARIDOTEC_PLATFORM_URL || 'http://localhost:5080';
-const link=document.querySelector('#contact');
-if(/^https:\/\//.test(url)||/^http:\/\/localhost(:\d+)?$/.test(url)){link.href=url;link.addEventListener('click',e=>{if(link.getAttribute('href')==='#')e.preventDefault()})}
-else {link.removeAttribute('href');link.textContent='Atendimento indisponível';link.setAttribute('aria-disabled','true')}
+const origin = window.MARIDOTEC_PLATFORM_URL ?? 'http://localhost:5080';
+if (URL.canParse(origin)) {
+  const url = new URL(origin);
+  const local = url.protocol === 'http:' && url.hostname === 'localhost';
+  if ((url.protocol === 'https:' || local) && !url.username && !url.password) {
+    const link = document.getElementById('contact');
+    link.href = new URL('/api/client/auth/start', url).href;
+    link.textContent = 'Iniciar atendimento →';
+    link.removeAttribute('aria-disabled');
+  }
+}
 </script>
 </body></html>
